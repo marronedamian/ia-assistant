@@ -1,0 +1,12 @@
+{
+  "name": "asistente-ia",
+  "version": "1.0.0",
+  "main": "frontend/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^29.0.0"
+  }
+}

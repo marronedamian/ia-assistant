@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente Inteligente</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-dark.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Markdown y resaltado -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-robot"></i> Asistente Inteligente</h1>
+      <div class="status-indicator">
+        <span id="status">Sistema listo</span>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="btn" onclick="startListening()"><i class="fas fa-play"></i> Iniciar</button>
+      <button class="btn" onclick="stopListening()"><i class="fas fa-stop"></i> Detener</button>
+      <button class="btn btn-secondary" onclick="reprocessGPT()">
+        <i class="fas fa-sync-alt"></i> Reprocesar GPT
+      </button>
+      <button class="btn btn-secondary" onclick="playAudio()">
+        <i class="fas fa-volume-up"></i> Reproducir Audio
+      </button>
+      <button class="btn btn-clear" onclick="clearAll()"><i class="fas fa-broom"></i> Limpiar</button>
+    </div>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-header"><i class="fas fa-microphone"></i> Transcripción en vivo</div>
+        <div id="transcription" class="transcription">
+          <p class="empty-state">Presiona iniciar para comenzar a transcribir.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <i class="fas fa-lightbulb"></i> Historial de Interacciones
+        </div>
+        <div id="qa-history" class="qa-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header"><i class="fas fa-comment-alt"></i> Respuesta de GPT</div>
+        <div id="gpt-response" class="response">
+          <p class="empty-state">La respuesta aparecerá aquí después de seleccionar una pregunta.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+# pip install sounddevice
+python3 -c "import sounddevice as sd; print('\n'.join([f'[{i}] {d[\"name\"]}' for i, d in enumerate(sd.query_devices()) if d['max_input_channels'] > 0]))"
+
+# start back
+source ../venv/bin/activate
+python app.py
+
+# kill proccess
+lsof -i :5054  
+kill -9    

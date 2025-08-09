@@ -1,0 +1,9 @@
+openai>=1.14.3
+openai-whisper>=20231117
+flask>=2.3.3
+flask-cors>=4.0.0
+python-dotenv>=1.0.1
+sounddevice>=0.4.6
+torch>=2.1.0
+numpy>=1.26.4
+soundfile>=0.12.1
